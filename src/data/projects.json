@@ -190,6 +190,7 @@
     "slug": "music-beats",
     "title": "MUSIC & BEATS",
     "category": "Branding",
+    "images": "music-beats",
     "headline": "Identidad para un festival de música electrónica. En este proyecto académico diseñé el sistema gráfico promocional de Music & Beats, un evento ficticio con DJ's en La Rural, y lo apliqué a piezas impresas, redes sociales, web, transmisión en vivo, video, merchandising y vía pública.",
     "client": "Proyecto académico",
     "role": "Identidad visual, diseño editorial, redes, web y motion graphics",
@@ -199,6 +200,12 @@
       "body": [
         "Desarrollé el proyecto en 2024 para Diseño Gráfico III, Cátedra Belluccia. El concepto buscó recrear una experiencia inmersiva que conectara ritmo y creatividad, pensada para un público joven que frecuenta este ambiente. A partir de esa idea diseñé el logotipo y definí un lenguaje de colores intensos y formas dinámicas para todas las piezas.",
         "La paleta combinó azul, magenta y naranja, en planos y degradés, con negro y blanco. Para la tipografía elegí Orbitron y Helvetica Neue. Sumé estrellas, círculos en grilla, óvalos y damero, que armaron los marcos y fondos del sistema. Con esos recursos diseñé afiches, un programa desplegable con el cronograma y posteos y carruseles para Instagram."
+      ],
+      "images": [
+        {
+          "file": "lamina1",
+          "alt": "Lámina 1 de Music & Beats: afiche, concepto, tipografías, paleta de colores, marca y formas"
+        }
       ]
     },
     "content2": {
@@ -206,7 +213,30 @@
       "headline": "De la pantalla al predio.",
       "body": [
         "Llevé la identidad a una web responsive y a las pantallas de la transmisión en Twitch. También animé el ID del logo y realicé una placa de espera y un teaser. Para el festival diseñé piezas de vía pública, pantallas de escenario, un photo opportunity y merchandising: remera, piluso, vaso, botella, anteojos, pulseras y abanico."
+      ],
+      "images": [
+        {
+          "file": "lamina2",
+          "alt": "Lámina 2 de Music & Beats: Instagram, afiche publicitario, web responsive y Twitch"
+        },
+        {
+          "file": "lamina3",
+          "alt": "Lámina 3 de Music & Beats: photo opportunity, merchandising, escenario, pantallas y afiche"
+        }
       ]
+    },
+    "video": "/videos/music-beats.mp4",
+    "leaflet": {
+      "front": "programa-frente",
+      "back": "programa-dorso",
+      "still": "programa-mockup",
+      "columns": [
+        0.2058,
+        0.4081,
+        0.6104,
+        0.8098
+      ],
+      "alt": "Mockup 3D del programa desplegable de Music & Beats: tapa, cronograma de los cinco días con mapa y, en el dorso, el afiche Feel the beat, live the vibe"
     }
   },
   {

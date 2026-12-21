@@ -16,7 +16,9 @@ npm run preview  # muestra lo que se generó en dist/
 ## Editar el contenido
 
 - **Proyectos:** `src/data/projects.json`. El orden del archivo es el orden en que aparecen.
+- **Mockup 3D:** un proyecto con `leaflet` en `projects.json` muestra su pieza impresa en 3D. Lleva las dos caras (`front`, `back`), una imagen fija de respaldo (`still`) y dónde cae cada pliegue (`columns`, de 0 a 1).
 - **Imágenes:** `src/assets/projects/<proyecto>/`, con los nombres `image`, `thumb` e `image2` a `image5` en `.webp`. Un proyecto sin imágenes muestra un recuadro con su título.
+- **Imágenes dentro del texto:** agregá `images` en `content` o `content2`, con el nombre del archivo y su descripción, como en MUSIC & BEATS.
 - **Videos:** guardalos en `public/videos/` y poné `/videos/archivo.mp4` en el campo `video` del proyecto.
 - **Datos de contacto y redes:** `src/data/site.ts`.
 - **Colores, tipografía y tamaños:** `src/styles/global.css`.

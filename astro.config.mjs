@@ -5,4 +5,6 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: process.env.SITE_URL || undefined,
   base: process.env.BASE_PATH || '/',
+  // three.js pesa más que el resto y se descarga aparte, sólo en la página que lo usa.
+  vite: { build: { chunkSizeWarningLimit: 700 } },
 });
