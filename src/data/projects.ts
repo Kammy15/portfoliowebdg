@@ -7,6 +7,17 @@ export interface ContentImage {
   alt: string;
 }
 
+/** Pieza impresa que se muestra en 3D: se pliega en acordeón y al medio. */
+export interface Leaflet {
+  front: string;
+  back: string;
+  /** Imagen fija que se ve mientras carga o si el navegador no soporta 3D. */
+  still: string;
+  /** Dónde cae cada pliegue vertical, de 0 a 1. */
+  columns: number[];
+  alt: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -20,6 +31,7 @@ export interface Project {
   content?: { title: string; body: string[]; images?: ContentImage[] };
   content2?: { title: string; headline: string; body: string[]; images?: ContentImage[] };
   video?: string;
+  leaflet?: Leaflet;
 }
 
 export type ImageKey = 'image' | 'thumb' | 'image2' | 'image3' | 'image4' | 'image5';
@@ -28,6 +40,8 @@ const files = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*
 const file = (path: string) => files[`../assets/projects/${path}.webp`]?.default;
 
 export const projects = data as Project[];
+
+export const projectFile = (project: Project, name: string) => file(`${project.images}/${name}`);
 
 export function projectImage(project: Project, key: ImageKey): ImageMetadata | undefined {
   if (!project.images) return undefined;

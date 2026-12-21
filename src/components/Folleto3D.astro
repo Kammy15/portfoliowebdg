@@ -1,0 +1,54 @@
+---
+import { getImage } from 'astro:assets';
+import { projectFile, type Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const { front, back, columns, alt, still } = project.leaflet!;
+const load = (name: string) => {
+  const src = projectFile(project, name);
+  if (!src) throw new Error(`Falta la imagen ${name} de ${project.title}`);
+  return src;
+};
+/** Versión grande para desktop y mediana para celulares. */
+const texture = async (name: string) =>
+  (await Promise.all([3508, 2048].map((width) => getImage({ src: load(name), width, format: 'webp', quality: 84 }))))
+    .map((image) => image.src)
+    .join(' ');
+const image = await getImage({ src: load(still), width: 1600, format: 'webp' });
+const views = [
+  ['cerrado', 'Cerrado'],
+  ['abierto', 'Desplegado'],
+  ['afiche', 'Dorso'],
+];
+---
+<div class="folleto" data-folleto data-front={await texture(front)} data-back={await texture(back)} data-columns={columns.join(',')}>
+  <div class="folleto__stage" data-folleto-stage role="img" aria-label={alt}>
+    <img class="folleto__still" src={image.src} width={image.attributes.width} height={image.attributes.height} alt="" loading="lazy" />
+  </div>
+  <div class="folleto__controls" role="group" aria-label="Vistas del programa">
+    {views.map(([id, label], i) => (
+      <button class="filter" type="button" data-folleto-view={id} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>
+    ))}
+  </div>
+  <p class="folleto__hint label-s" aria-hidden="true">Arrastrá para girarlo</p>
+</div>
+<script>
+  // La parte 3D se descarga recién cuando la pieza está por verse.
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const el of document.querySelectorAll<HTMLElement>('[data-folleto]')) {
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        near.disconnect();
+        import('../scripts/folleto3d')
+          .then(({ mountFolleto }) => mountFolleto(el, reduced))
+          .catch((error) => console.warn('No se pudo mostrar el mockup 3D; queda la imagen fija.', error));
+      },
+      { rootMargin: '700px' },
+    );
+    near.observe(el);
+  }
+</script>

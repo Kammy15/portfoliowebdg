@@ -225,7 +225,19 @@
         }
       ]
     },
-    "video": "/videos/music-beats.mp4"
+    "video": "/videos/music-beats.mp4",
+    "leaflet": {
+      "front": "programa-frente",
+      "back": "programa-dorso",
+      "still": "programa-mockup",
+      "columns": [
+        0.2058,
+        0.4081,
+        0.6104,
+        0.8098
+      ],
+      "alt": "Mockup 3D del programa desplegable de Music & Beats: tapa, cronograma de los cinco días con mapa y, en el dorso, el afiche Feel the beat, live the vibe"
+    }
   },
   {
     "slug": "resto",
