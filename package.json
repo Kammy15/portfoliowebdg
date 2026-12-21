@@ -1,0 +1,19 @@
+{
+  "name": "portfoliowebdg",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/caveat": "^5.3.1",
+    "astro": "^7.5.3",
+    "lenis": "^1.3.32"
+  }
+}

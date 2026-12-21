@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { site, url } from '../data/site';
+const links = [
+  { label: 'Proyectos', href: url('/projects') },
+  { label: 'Sobre mí', href: url('/#my-info') },
+  { label: 'Contacto', href: url('/contact') },
+];
+---
+<header class="header" data-header>
+  <div class="header__inner">
+    <div class="navbar">
+      <a class="navbar__brand h3" href={url('/')}>{site.name}</a>
+      <nav class="navbar__links" aria-label="Principal">
+        {links.map((l) => (
+          <a class="nav-link" href={l.href}>
+            <span class="roll" data-text={l.label}><span>{l.label}</span></span>
+          </a>
+        ))}
+      </nav>
+      <a class="navbar__social" href={site.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn">
+        <Icon name="linkedin" />
+      </a>
+      <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu" data-burger>
+        <span></span><span></span>
+      </button>
+    </div>
+    <nav class="menu" id="menu" aria-label="Menú" data-menu inert>
+      {links.map((l) => <a class="menu__link" href={l.href}>{l.label}</a>)}
+    </nav>
+  </div>
+</header>
+<div class="menu-overlay" data-menu-overlay></div>

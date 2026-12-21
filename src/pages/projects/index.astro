@@ -1,0 +1,36 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectTile from '../../components/ProjectTile.astro';
+import Button from '../../components/Button.astro';
+import { projects } from '../../data/projects';
+
+const filters = [
+  { label: 'Todos', category: '' },
+  { label: 'Branding', category: 'Branding' },
+  { label: 'Packaging', category: 'Packaging' },
+  { label: 'UX/UI', category: 'UX/UI' },
+  { label: 'Web', category: 'Desarrollo web' },
+  { label: 'Redes', category: 'Redes sociales' },
+];
+---
+<Layout title="Proyectos">
+  <section class="page-hero page-hero--pink">
+    <div class="page-hero__text page-hero__text--wide">
+      <h1 class="h1" data-words style="--delay:.1s">Proyectos seleccionados</h1>
+      <p class="body-26" data-words style="--delay:.2s">Me especializo en diseñar productos digitales y experiencias centradas en el usuario, aplicando siempre un enfoque estratégico y visual.</p>
+    </div>
+  </section>
+  <section class="gallery" data-gallery data-page-size="6">
+    <div class="gallery__inner">
+      <div class="filters" role="group" aria-label="Filtrar proyectos">
+        {filters.map((f, i) => (
+          <button type="button" class="filter" data-filter={f.category} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>
+        ))}
+      </div>
+      <div class="gallery__grid">
+        {projects.map((p, i) => <ProjectTile project={p} data-category={p.category} hidden={i >= 6} />)}
+      </div>
+      <Button label="Ver más proyectos" type="button" data-more />
+    </div>
+  </section>
+</Layout>

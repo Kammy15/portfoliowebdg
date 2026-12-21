@@ -1,0 +1,80 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+const details = [
+  { icon: 'pin', title: 'Ubicación', text: site.location },
+  { icon: 'phone', title: 'Teléfono', text: site.phone, href: site.phoneHref },
+  { icon: 'mail', title: 'E-mail', text: site.email, href: `mailto:${site.email}` },
+];
+const faq = [
+  { q: '¿Hacés diseños a medida?', a: 'Sí, cada proyecto se adapta a los objetivos y las necesidades del cliente. Busco soluciones que no solo se vean bien, sino que también sean prácticas y puedan crecer con la marca.' },
+  { q: '¿Con qué tipo de clientes trabajás?', a: 'Trabajo con emprendimientos, negocios en crecimiento y equipos que quieren mejorar su presencia digital. Ayudo a las marcas a convertir sus ideas en diseños claros y efectivos.' },
+  { q: '¿Cómo empieza un proyecto nuevo?', a: 'La mayoría empieza con una charla inicial para definir objetivos, expectativas y alcance. Así tenemos un rumbo claro antes de pasar al diseño.' },
+  { q: '¿Cómo nos comunicamos durante el proyecto?', a: 'De forma simple y transparente durante todo el proceso. Te voy contando los avances, hacemos rondas de devoluciones y tenemos charlas cortas cuando haga falta.' },
+  { q: '¿Me ayudás si todavía no sé bien qué necesito?', a: 'Claro que sí. Te acompaño a ordenar las ideas, aclarar tus objetivos y definir el alcance del proyecto, para que sepas exactamente qué vas a recibir antes de empezar.' },
+];
+---
+<Layout title="Contacto">
+  <section class="page-hero">
+    <div class="page-hero__container">
+      <div class="page-hero__text">
+        <h1 class="h1" data-words style="--delay:.1s">¿Cómo te ayudo con tu próximo proyecto?</h1>
+        <p class="body-26" data-words style="--delay:.2s">Ya sea que tengas todo claro o solo una idea, te ayudo a darle forma y hacerla realidad.</p>
+      </div>
+      <div class="contact-deco contact-deco--rainbow" data-pop style="--delay:.6s"><Icon name="rainbow" /></div>
+      <div class="contact-deco contact-deco--plane" data-pop style="--delay:.7s"><Icon name="plane" /></div>
+    </div>
+  </section>
+  <section class="contact">
+    <div class="contact__card">
+      <div class="contact__info">
+        <div class="contact__intro">
+          <h2 class="h2">Ponete en contacto</h2>
+          <p class="body">Escribime por colaboraciones, consultas sobre proyectos o solo para saludar.</p>
+        </div>
+        <ul class="contact__details">
+          {details.map((d) => (
+            <li>
+              <Icon name={d.icon} />
+              <div>
+                <h3 class="h4">{d.title}</h3>
+                {d.href ? <a class="body text-link" href={d.href}>{d.text}</a> : <p class="body">{d.text}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <form class="form" data-contact-form data-email={site.email} data-endpoint={endpoint}>
+        <label><span>Nombre</span><input type="text" name="Name" placeholder="¿Cómo te llamás?*" autocomplete="name" required /></label>
+        <label><span>E-mail</span><input type="email" name="Email" placeholder="Tu e-mail*" autocomplete="email" required /></label>
+        <label><span>Mensaje</span><textarea name="Message" placeholder="Contame tu idea*"></textarea></label>
+        <button class="button form__submit" type="submit">
+          <span class="roll" data-text="Enviar mensaje"><span>Enviar mensaje</span></span>
+          <span class="form__status" role="status" data-form-status></span>
+        </button>
+      </form>
+    </div>
+  </section>
+  <section class="faq">
+    <div class="faq__head">
+      <h2 class="display-3">¿Tenés más dudas?</h2>
+      <p class="body-24">Estas son las preguntas más comunes antes de empezar un proyecto conmigo.</p>
+    </div>
+    <div class="faq__list">
+      {faq.map((f, i) => (
+        <div class="faq__item" data-faq>
+          <h3>
+            <button type="button" aria-expanded="false" aria-controls={`faq-${i}`}>
+              {f.q}
+              <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3.500 10h13M10 3.500v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+            </button>
+          </h3>
+          <div class="faq__answer" id={`faq-${i}`} inert><p class="body">{f.a}</p></div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Layout>

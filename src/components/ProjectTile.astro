@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import { projectImage, type Project } from '../data/projects';
+import { url } from '../data/site';
+interface Props {
+  project: Project;
+  [key: string]: unknown;
+}
+const { project, class: className, ...rest } = Astro.props;
+const image = projectImage(project, 'image');
+---
+<a class:list={['tile', className as string]} href={url(`/projects/${encodeURIComponent(project.slug)}`)} data-cursor {...rest}>
+  {image ? (
+    <Image src={image} alt={project.title} widths={[400, 800, 1200]} sizes="(max-width: 809px) 540px, 640px" />
+  ) : (
+    <span class="tile__empty h2">{project.title}</span>
+  )}
+</a>
