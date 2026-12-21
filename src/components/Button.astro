@@ -1,0 +1,15 @@
+---
+interface Props {
+  href?: string;
+  label: string;
+  external?: boolean;
+  plain?: boolean;
+  [key: string]: unknown;
+}
+const { href, label, external = false, plain = false, class: className, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const attrs = external ? { target: '_blank', rel: 'noopener' } : {};
+---
+<Tag class:list={['button', { 'button--plain': plain }, className as string]} href={href} {...attrs} {...rest}>
+  <span class="roll" data-text={label}><span>{label}</span></span>
+</Tag>

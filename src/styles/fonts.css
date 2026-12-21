@@ -1,0 +1,30 @@
+/* Uncut Sans (OFL). Framer usa la versión variable con pesos intermedios (350, 375, 525…);
+   cada rango de abajo apunta al peso fijo más cercano. */
+@font-face {
+  font-family: 'Uncut Sans';
+  src: url('../assets/fonts/uncut-sans-latin-400-normal.woff2') format('woff2');
+  font-weight: 300 449;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Uncut Sans';
+  src: url('../assets/fonts/uncut-sans-latin-500-normal.woff2') format('woff2');
+  font-weight: 450 549;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Uncut Sans';
+  src: url('../assets/fonts/uncut-sans-latin-600-normal.woff2') format('woff2');
+  font-weight: 550 649;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Uncut Sans';
+  src: url('../assets/fonts/uncut-sans-latin-700-normal.woff2') format('woff2');
+  font-weight: 650 900;
+  font-style: normal;
+  font-display: swap;
+}

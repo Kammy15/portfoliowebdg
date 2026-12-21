@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Button from '../components/Button.astro';
+import { url } from '../data/site';
+---
+<Layout title="Página no encontrada">
+  <section class="not-found">
+    <Icon name="404" />
+    <div class="not-found__text">
+      <h1 class="h2">Página no encontrada</h1>
+      <p class="body">La página que buscás no existe o cambió de lugar. Probá con otra o volvé al inicio con el botón de abajo.</p>
+    </div>
+    <Button href={url('/')} label="Volver al inicio" />
+  </section>
+</Layout>

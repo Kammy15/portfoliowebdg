@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+import { url } from '../data/site';
+---
+<footer class="footer">
+  <div class="footer__container">
+    <a class="spin-badge" href={url('/contact')} aria-label="Estoy disponible, contactame">
+      <svg class="spin-badge__text" viewBox="0 0 100 100" aria-hidden="true">
+        <path id="badge-circle" d="M7.500 50a42.500 42.500 0 1 1 85 0a42.500 42.500 0 1 1-85 0" fill="none" />
+        <text><textPath href="#badge-circle" textLength="257">– ESTOY DISPONIBLE – CONTACTAME</textPath></text>
+      </svg>
+      <Icon name="envelope" class="spin-badge__icon" />
+    </a>
+    <div class="footer__main">
+      <div data-appear style="--delay:.1s"><Icon name="bubble" class="footer__bubble" /></div>
+      <div class="footer__text">
+        <h2 class="display-1" data-appear style="--delay:.2s">Hablemos</h2>
+        <p class="body-26" data-appear style="--delay:.3s">
+          ¿Tenés un proyecto en mente? Escribime y charlamos sobre cómo puedo ayudarte a construir tu marca en un proyecto real.
+        </p>
+      </div>
+      <div data-appear style="--delay:.4s"><Button href={url('/contact')} label="Contactame" plain /></div>
+      <div class="footer__arrow" data-appear style="--delay:.5s"><Icon name="footer-arrow" /></div>
+      <p class="footer__note" data-appear style="--delay:.6s"><span>Estoy lista para nuevos desafíos</span></p>
+    </div>
+    <div class="footer__bottom">
+      <p class="body">© Portfolio de Camila Herrera</p>
+      <nav aria-label="Pie de página">
+        <a class="nav-link" href={url('/projects')}>Portfolio</a>
+        <a class="nav-link" href={url('/#about')}>Sobre mi</a>
+      </nav>
+    </div>
+  </div>
+</footer>

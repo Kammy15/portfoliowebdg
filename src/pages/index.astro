@@ -1,0 +1,183 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import cami1 from '../assets/intro/cami-1.webp';
+import cami2 from '../assets/intro/cami-2.webp';
+import cami3 from '../assets/intro/cami-3.webp';
+import { projects, projectImage } from '../data/projects';
+import { url } from '../data/site';
+
+const intro = [
+  { src: cami1, position: '39.5% 30.7%' },
+  { src: cami2, position: '54% 39.4%' },
+  { src: cami3, position: '50.7% 31.1%' },
+];
+const info = [
+  { icon: 'info-1', title: 'Mis Proyectos', text: 'Te invito a explorar y descubrir el proceso de mis proyectos más recientes.', href: url('/projects'), color: 'var(--lime)', hover: 'var(--lime-hover)' },
+  { icon: 'info-2', title: 'Sobre mi', text: 'Conocé mi recorrido, mis skills y cómo aplico mi workflow en cada proyecto', href: url('/#about'), color: 'var(--sky)', hover: 'var(--blue-hover)' },
+  { icon: 'info-3', title: 'Contactame', text: 'Hablemos si estás buscando potenciar la identidad visual o la experiencia digital de tu marca', href: url('/contact'), color: 'var(--orange)', hover: 'var(--yellow-hover)' },
+];
+const steps = [
+  { title: 'Investigar y Explorar', color: 'var(--orange)', text: 'Realizo el research inicial para comprender a fondo las necesidades del usuario y hago un benchmark del mercado para entender el contexto. Con esa base, defino el problema claramente para enfocar la estrategia y organizar la arquitectura de la información.' },
+  { title: 'Crear la Solución', color: 'var(--lime)', text: 'Aterrizo las ideas en wireframes en baja fidelidad. Con estas maquetas iniciales realizo las primeras pruebas de usabilidad, lo que me permite testear la navegación, detectar fricciones e iterar de forma rápida antes de pasar al diseño visual.' },
+  { title: 'UI & Alta Fidelidad', color: 'var(--sky)', text: 'Una vez validada la estructura, aplico la identidad visual. Paso los wireframes a alta fidelidad y armo prototipos interactivos en Figma, cuidando minuciosamente las jerarquías, los componentes y la estética del producto.' },
+  { title: 'Testeo Final & Entrega', color: 'var(--pink-soft)', text: 'Vuelvo a testear el prototipo, ahora enfocándome en la interacción y la UI final. Tras las últimas iteraciones, preparo los archivos para la entrega, asegurando que el equipo técnico o cliente reciba un diseño end-to-end funcional y escalable.' },
+];
+const skills = [
+  { name: 'Figma', value: 98, color: 'var(--sky)' },
+  { name: 'Adobe Creative Cloud', value: 97, color: 'var(--lime-light)' },
+  { name: 'Microsoft Office', value: 90, color: 'var(--pink)' },
+  { name: 'Inteligencia artificial', value: 80, color: 'var(--pink-soft)' },
+  { name: 'VIsual Studio', value: 80, color: 'var(--orange)' },
+  { name: 'Blender', value: 65, color: 'var(--lime)' },
+];
+const services = [
+  { name: 'Producto digital', icon: 'shape-1' },
+  { name: 'UX & UI', icon: 'shape-9' },
+  { name: 'Identidad visual', icon: 'shape-5' },
+  { name: 'Ilustración', icon: 'shape-4' },
+  { name: 'Desarrollo web', icon: 'shape-5' },
+  { name: 'Tienda nube', icon: 'shape-9' },
+  { name: 'Packaging', icon: 'shape-7' },
+  { name: 'Contenido para redes', icon: 'shape-6' },
+];
+const heroText = 'Me especializo en identidad visual y diseño de producto, con experiencia end-to-end diseñando para clientes de agencia.';
+---
+<Layout>
+  <section class="hero">
+    <div class="hero__inner">
+      <h1 class="hero__title">
+        <span class="hero__line">
+          <span data-words style="--delay:.1s">HOLA,</span>
+          <span class="intro-image" data-appear style="--delay:.1s">
+            {intro.map((i, n) => (
+              <Image src={i.src} alt="" width={210} height={Math.round((210 * i.src.height) / i.src.width)} loading="eager" style={`object-position:${i.position}`} class:list={{ 'is-active': n === 0 }} />
+            ))}
+          </span>
+          <span data-words style="--delay:.2s">SOY</span>
+        </span>
+        <span class="hero__line" data-words style="--delay:.3s">DISEÑADORA GRÁFICA</span>
+      </h1>
+      <p class="body-26" data-words style="--delay:.4s">{heroText}</p>
+      <div class="deco deco--left" data-pop style="--delay:.8s">
+        <span class="badge badge--sky">Diseño de producto</span>
+        <Icon name="badge-left-a" class="deco__sparkle" />
+        <Icon name="badge-left-b" class="deco__strokes" />
+      </div>
+      <div class="deco deco--pen" data-pop style="--delay:.8s"><Icon name="pen" /></div>
+      <div class="deco deco--coffee" data-pop style="--delay:.9s"><Icon name="coffee" /></div>
+      <div class="deco deco--right" data-pop style="--delay:.9s">
+        <span class="badge badge--lime">Identidad visual</span>
+        <Icon name="badge-right-a" class="deco__hand" />
+        <Icon name="badge-right-b" class="deco__strokes" />
+      </div>
+    </div>
+  </section>
+
+  <section class="info" id="my-info">
+    <div class="info__grid" data-fan>
+      {info.map((c) => (
+        <a class="info-card" href={c.href} style={`--color:${c.color};--hover:${c.hover}`}>
+          <Icon name={c.icon} />
+          <span class="info-card__text">
+            <span class="h3">{c.title}</span>
+            <span class="body">{c.text}</span>
+          </span>
+          <span class="info-card__arrow"><Icon name="arrow" /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="portfolio">
+    <div class="section-head">
+      <h2 class="display-3">Proyectos seleccionados</h2>
+      <p class="body-24">Me especializo en diseñar productos digitales y experiencias centradas en el usuario, aplicando siempre un enfoque estratégico y visual.</p>
+    </div>
+    <div class="portfolio__list" data-stack>
+      {projects.slice(0, 4).map((p) => (
+        <article class="project-card">
+          <div class="project-card__content">
+            <div class="project-card__head">
+              <h3 class="h2">{p.title}</h3>
+              <p class="label-s">{p.category}</p>
+            </div>
+            <p class="body">{p.headline}</p>
+            <Button href={url(`/projects/${encodeURIComponent(p.slug)}`)} label="Ver Proyecto" />
+          </div>
+          <Image class="project-card__image" src={projectImage(p, 'thumb')!} alt={p.title} widths={[400, 800, 1200]} sizes="(max-width: 1299px) 100vw, 600px" />
+        </article>
+      ))}
+    </div>
+    <div class="portfolio__more">
+      <p class="post-title">¿Querés ver más?</p>
+      <Button href={url('/projects')} label="Ver todos los proyectos" />
+    </div>
+  </section>
+
+  <section class="process">
+    <div class="process__inner">
+      <div class="process__intro">
+        <h2 class="display-3">Todo diseño pensado<br />al detalle.</h2>
+        <p class="body">Mi proceso está basado en metodologías de UX y Design Thinking. Desde empatizar con el usuario hasta testear la interfaz final, me aseguro de crear soluciones funcionales y escalables.</p>
+      </div>
+      <div class="process__list" data-stack>
+        {steps.map((s, i) => (
+          <article class="process-card" style={`background:${s.color}`}>
+            <div class="process-card__top">
+              <span class="process-card__icon"><Icon name={`process-${i + 1}`} /></span>
+              <span class="body">(0{i + 1})</span>
+            </div>
+            <div class="process-card__text">
+              <h3 class="h3">{s.title}</h3>
+              <p class="body">{s.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about__inner">
+      <div class="about__main">
+        <svg class="about__photo" viewBox="0 0 600 600" role="img" aria-label="Retrato de Cami Herrera">
+          <defs>
+            <path id="pills" d="M100 .5H500A99.500 99.750 0 0 1 500 200A99.500 100 0 0 1 500 400A99.500 99.750 0 0 1 500 599.500H100A99.500 99.750 0 0 1 100 400A99.500 100 0 0 1 100 200A99.500 99.750 0 0 1 100 .5Z" />
+            <clipPath id="pills-clip"><use href="#pills" /></clipPath>
+          </defs>
+          <image href={cami1.src} width="600" height={(600 * cami1.height) / cami1.width} y="-180" clip-path="url(#pills-clip)" />
+          <use href="#pills" fill="none" stroke="#1d1d1d" vector-effect="non-scaling-stroke" />
+        </svg>
+        <div class="about__content">
+          <div class="about__text">
+            <h2 class="display-3">Hola, soy Cami</h2>
+            <div class="rich">
+              <p>Diseñadora gráfica recibida de la FADU, UBA. Tengo experiencia en branding, identidad visual, packaging, interfaces digitales y desarrollo web. Actualmente trabajo part-time para Ingenima, donde diseño piezas end-to-end para distintos clientes de la agencia.</p>
+              <p>Mi recorrido empezó hace 8 años y trato de que esa evolución se note en cada trabajo. Disfruto todo el proceso: Desde entender el problema hasta sentarme en Figma a construir sistemas escalables y ordenar la información. Vivo buscando formas de salir de lo común, sumando herramientas nuevas y utilizando Inteligencia Artificial como una herramienta en mi <em>workflow</em> para llegar a resultados más rápidos</p>
+            </div>
+          </div>
+          <ul class="skills">
+            {skills.map((s) => (
+              <li class="skill" data-bar style={`--value:${s.value}%;--color:${s.color}`}>
+                <span class="skill__label body"><span>{s.name}</span><span>{s.value}%</span></span>
+                <span class="skill__bar"><span></span></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div class="capabilities">
+        <div class="section-head section-head--narrow">
+          <h2 class="display-3">Mis habilidades</h2>
+          <p class="body-24">Cada marca y cada usuario son distintos. Ofrezco soluciones diseñadas a medida, desde la estrategia inicial hasta la interfaz final.</p>
+        </div>
+        <ul class="services">
+          {services.map((s) => <li class="service h3"><Icon name={s.icon} />{s.name}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

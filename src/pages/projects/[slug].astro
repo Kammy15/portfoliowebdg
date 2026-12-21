@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import Button from '../../components/Button.astro';
+import ProjectTile from '../../components/ProjectTile.astro';
+import { projects, projectImage, rich, type ImageKey, type Project } from '../../data/projects';
+import { url } from '../../data/site';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const { content, content2 } = project;
+const image = (key: ImageKey) => projectImage(project, key);
+const related = projects.filter((p) => p.slug !== project.slug).slice(0, 2);
+const sizes = '(max-width: 1259px) 100vw, 1200px';
+const widths = [600, 1200, 2000, 2400];
+const gallery = (['image3', 'image4', 'image5'] as const).map((key) => ({ key, src: image(key) }));
+---
+<Layout title={project.title} description={project.headline}>
+  <article class="detail">
+    <header class="detail__head">
+      <h1 class="h1">{project.title}</h1>
+      {project.headline && <p class="body-24">{project.headline}</p>}
+    </header>
+    {image('image') && <Image class="shot shot--cover" src={image('image')!} alt={project.title} {widths} {sizes} loading="eager" />}
+    {content && (
+      <div class="detail__row">
+        <aside class="detail__side">
+          <div class="detail__facts">
+            <div><p class="label-s">Cliente:</p><p class="h4">{project.client}</p></div>
+            <div><p class="label-s">Mi rol:</p><p class="h4">{project.role}</p></div>
+          </div>
+          {project.link && <Button href={project.link} label="Explorar proyecto" external />}
+        </aside>
+        <div class="rich">
+          <h2 class="h2">{content.title}</h2>
+          {content.body.map((p) => <p set:html={rich(p)} />)}
+        </div>
+      </div>
+    )}
+    {image('image2') && <Image class="shot" src={image('image2')!} alt={`${project.title}, detalle del proyecto`} {widths} {sizes} />}
+    {content2 && (
+      <div class="detail__row">
+        <h2 class="h2 detail__side">{content2.title}</h2>
+        <div class="detail__text">
+          <h3 class="post-title">{content2.headline}</h3>
+          <div class="rich">{content2.body.map((p) => <p set:html={rich(p)} />)}</div>
+        </div>
+      </div>
+    )}
+    {project.video && (
+      <video class="shot shot--video" src={project.video.startsWith('/') ? url(project.video) : project.video} autoplay muted loop playsinline preload="metadata" aria-label={`Video de ${project.title}`}></video>
+    )}
+    {gallery.map(({ key, src }) => src && (
+      <Image class:list={['shot', { 'shot--last': key === 'image5' }]} src={src} alt={`${project.title}, aplicaciones`} {widths} {sizes} />
+    ))}
+  </article>
+  <section class="related">
+    <div class="related__head">
+      <h2 class="h2">Proyectos relacionados</h2>
+      <Button href={url('/projects')} label="Ver todos los proyectos" />
+    </div>
+    <div class="related__grid">
+      {related.map((p) => <ProjectTile project={p} class="tile--ratio" />)}
+    </div>
+  </section>
+</Layout>

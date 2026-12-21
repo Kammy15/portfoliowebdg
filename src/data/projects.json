@@ -1,0 +1,242 @@
+[
+  {
+    "slug": "wibi-billetera-virtual",
+    "title": "Wibi",
+    "category": "Branding",
+    "images": "wibi",
+    "headline": "Definiendo la nueva experiencia financiera digital. Este proyecto de branding para la billetera virtual se centró en transmitir confianza, seguridad y agilidad en cada punto de contacto, creando una identidad sólida que abarca desde la concepción del logotipo hasta la interfaz de usuario.",
+    "client": "Académico / Conceptual",
+    "role": "Diseño de marca, UX/UI y UX writing",
+    "link": "https://www.behance.net/gallery/238509675/Fintech-Branding-Wibi-Virtual-Wallet",
+    "content": {
+      "title": "Estrategia y Creación de Marca",
+      "body": [
+        "El desafío principal con Wibi fue conceptualizar una billetera virtual que se alejara de la rigidez bancaria tradicional para sentirse ágil, segura y amigable para el usuario. Abordé el proyecto desde cero: trabajé en la creación de la marca, el diseño del logotipo y la definición de una identidad visual sólida y escalable.",
+        "Para asegurar la consistencia en todos los puntos de contacto, desarrollé un manual de marca. Además, definí la personalidad y el tono de voz de Wibi, encargándome de toda la redacción. El objetivo fue lograr que la comunicación financiera, que muchas veces resulta fría o compleja, se volviera empática, clara y 100% accesible para el usuario."
+      ]
+    },
+    "content2": {
+      "title": "Ecosistema Digital, Editorial y Merch",
+      "headline": "Del entorno digital al mundo físico.",
+      "body": [
+        "Una vez consolidadas las bases de la marca y diseñadas las interfaces de la web y la app, el objetivo fue expandir el universo visual de Wibi para demostrar su total versatilidad. En el plano digital, incorporé piezas de *motion graphics* para aportarle dinamismo y fluidez a la identidad, además de diseñar el estilo visual para los posteos de Instagram, asegurando que la marca mantenga una voz coherente y atractiva en redes sociales.",
+        "A su vez, el gran desafío fue trasladar toda esta identidad al mundo tangible. Apliqué el sistema de diseño en piezas editoriales como publicidades en revistas, cartelería de alto impacto y una línea completa de *merchandising*. También desarrollé toda la papelería corporativa —tarjetas personales, carpetas y sobres—, logrando que Wibi se perciba como una marca sólida, consistente y moderna en absolutamente todos sus puntos de contacto."
+      ]
+    },
+    "video": "https://framerusercontent.com/assets/2HzRbh5EaPLAGZqocKpVmjjy2Bw.mp4"
+  },
+  {
+    "slug": "círculo-verde",
+    "title": "Círculo Verde",
+    "category": "Desarrollo web",
+    "images": "circulo-verde",
+    "headline": "Un espacio digital diseñado para la moda consciente. Este proyecto académico se centró en transmitir los valores de sustentabilidad y educación de la marca, creando una plataforma intuitiva para la venta de prendas y la inscripción a talleres de consumo responsable.",
+    "client": "Académico / Conceptual",
+    "role": "Diseño UX/UI, front-end y UX writing",
+    "link": "https://kammy15.github.io/CirculoVerdeFinal/index2.html",
+    "content": {
+      "title": "El desafío",
+      "body": [
+        "Círculo Verde es un concepto de local de moda sostenible que busca ir más allá de la venta de productos, ofreciendo un espacio educativo sobre el consumo responsable. El desafío principal fue crear un MVP (Producto Mínimo Viable) que incluyera la página de inicio y la sección de uno de los talleres, logrando un equilibrio entre el e-commerce y la comunicación de sus valores.",
+        "Para lograrlo, el proceso comenzó con una profunda investigación de referentes y, a partir de ahí, me encargué de idear y redactar todo el contenido de la página. Definir el tono de voz y escribir cada texto fue fundamental para transmitir el mensaje de la marca de forma clara, empática y persuasiva. Todo esto, apoyado en una sólida arquitectura de la información, permitió organizar los productos y cursos para que la navegación fluya de manera intuitiva y natural."
+      ]
+    },
+    "content2": {
+      "title": "Diseño interactivo, desarrollo y resultados",
+      "headline": "Una experiencia visual dinámica, interactiva y con personalidad.",
+      "body": [
+        "A nivel de interfaz, busqué alejarme de la rigidez corporativa para proponer una estética fresca, moderna y cercana. Trabajé con una paleta vibrante de verdes, rosados y tome el naranja para los ctas, combinada con recursos gráficos estilo *collage con doodles*, recortes de papel y *stickers* que le otorgan un carácter único a la marca. Cada componente fue diseñado con un fuerte enfoque en la jerarquía visual para que la información de los talleres y la tienda sea fácil de digerir.",
+        "Para hacer que la navegación sea mucho más inmersiva y entretenida, integré GIFs, microinteracciones y efectos *hover* a lo largo de todo el sitio. Estas animaciones aportan dinamismo y guían al usuario de manera intuitiva, enriqueciendo la experiencia sin comprometer el rendimiento. El desarrollo final garantizó que todos estos detalles interactivos fluyan perfectamente en un sitio 100% *responsive* y accesible."
+      ]
+    },
+    "video": "https://framerusercontent.com/assets/l1v3DLCvnea7pv0vzEwDGdcQ.mp4"
+  },
+  {
+    "slug": "phantom-limb",
+    "title": "Green Eat",
+    "category": "UX/UI",
+    "images": "green-eat",
+    "headline": "Rediseñando la experiencia de fidelización. Me centre en identificar los puntos de fricción de la app actual y proponer una nueva interfaz que solucione la retención de usuarios, optimizando el acceso a promociones y simplificando el uso del código QR.",
+    "client": "Proyecto Académico",
+    "role": "Investigación UX y diseño UI",
+    "link": "https://www.figma.com/proto/umSgHdbndqkzZ7OMKabMA5/tp3-dise%C3%B1o-3?page-id=371%3A954&node-id=732-4574&p=f&viewport=204%2C78%2C0.06&t=pgBbUkbfbsPGIt52-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=732%3A4574&show-proto-sidebar=1",
+    "content": {
+      "title": "Investigación y el problema real",
+      "body": [
+        "**El punto de partida fue un dato crítico:** la app estaba pensada para fidelizar, pero solo el 15% de los usuarios canjeaba los códigos promocionales. Para entender el motivo, iniciamos una etapa de desk research y salimos a validar la experiencia real mediante entrevistas presenciales y encuestas.",
+        "Toda esta información recolectada fue procesada utilizando técnicas de Clustering y Diagramas de afinidad para identificar patrones y dolores comunes. El hallazgo fue contundente: el 83% no lograba encontrar el QR de su promoción y el onboarding resultaba extenso e innecesario.",
+        "Con estos datos y un exhaustivo benchmarking de competidores directos, redefinimos la arquitectura de la información. El objetivo ya no era sumar funciones de compra, sino resolver la fricción inmediata: simplificar el flujo para que el usuario pueda acceder rápidamente a su cuenta, entender sus beneficios y escanear su código sin frustraciones."
+      ]
+    },
+    "content2": {
+      "title": "UI y Soluciones priorizadas",
+      "headline": "Una interfaz limpia, moderna y enfocada en los beneficios.",
+      "body": [
+        "Tras armar una matriz de prioridades, el rediseño se enfocó en las tres pantallas clave del recorrido: Login, Home y Promos. A nivel visual, trabajamos en una interfaz de alta fidelidad con una estética limpia, dándole respiro a los elementos y alineando el diseño a los valores frescos de Green Eat.",
+        "Mejoramos drásticamente la jerarquía visual de la información y la accesibilidad. Se incorporaron múltiples opciones de registro, un *tab bar* con acciones rápidas y filtros por categorías en las promos. **Además, para incentivar la fidelización real, visibilizamos un sistema claro donde el usuario suma puntos al canjear su QR, permitiéndole ver su progreso y objetivos directamente desde la pantalla de inicio**. Con un QR que ahora aparece instantáneamente en un *pop-up*, la aplicación es intuitiva, ágil y cumple su promesa: recompensar al usuario de manera simple y efectiva."
+      ]
+    },
+    "video": "https://framerusercontent.com/assets/FeEPSjHYmLH0vEhPK9lh0CIuF8.mp4"
+  },
+  {
+    "slug": "heat-lightning",
+    "title": "Chocolaire",
+    "category": "Packaging",
+    "images": "chocolaire",
+    "headline": "Creación de identidad visual y diseño de packaging para una marca de bombones artesanales. Desarrollo conceptual del logotipo, paletas cromáticas diferenciadas por sabor y su aplicación final en etiquetas y cajas. Modelado en Blender",
+    "client": "Heat Lightning",
+    "role": "Graphic designer",
+    "link": "https://framer.link/a3IT8z9",
+    "content": {
+      "title": "I am an expert in creating unique and immersive micro environments that give your space a special touch.",
+      "body": [
+        "Ultrices lobortis varius elit dolor turpis venenatis. In etiam lacus tellus eget. Massa vitae pellentesque proin non malesuada. Non gravida id eu mi sed tristique felis lobortis rutrum. Eu sed leo non porttitor lacus. Ut vel et auctor eu lacus, egestas. Velit amet adipiscing porttitor nunc, neque tristique.",
+        "Tristique luctus amet commodo lobortis ut tellus mauris, purus dictumst. Tincidunt diam aenean commodo odio cras augue a donec eget. Posuere interdum neque morbi nec ut enim ipsum lacus, aliquam."
+      ]
+    },
+    "content2": {
+      "title": "What we do in this project.",
+      "headline": "We take great pride in our expertise, dedicating ourselves to expertly crafting immersive micro environments.",
+      "body": [
+        "Ultrices lobortis varius elit dolor turpis venenatis. In etiam lacus tellus eget. Massa vitae pellentesque proin non malesuada. Non gravida id eu mi sed tristique felis lobortis rutrum. Eu sed leo non porttitor lacus. Ut vel et auctor eu lacus, egestas in eu. Velit amet adipiscing porttitor nunc, neque tristique. Ornare amet, gravida tellus nisl.",
+        "Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Donec sed odio dui. Nullam id dolor id nibh ultricies vehicula ut id elit. Nulla vitae elit libero pharetra augue."
+      ]
+    },
+    "video": "https://framerusercontent.com/assets/MLWPbW1dUQawJLhhun3dBwpgJak.mp4"
+  },
+  {
+    "slug": "koolbloom",
+    "title": "Contagram",
+    "category": "UX/UI",
+    "images": "contagram",
+    "headline": "Driven by intention and refinement, the design balances clarity with contemporary visuals to create a harmonious and confident brand presence.",
+    "client": "Koolbloom",
+    "role": "Brand Design",
+    "link": "https://framer.link/a3IT8z9",
+    "content": {
+      "title": "I am an expert in creating unique and immersive micro environments that give your space a special touch.",
+      "body": [
+        "Ultrices lobortis varius elit dolor turpis venenatis. In etiam lacus tellus eget. Massa vitae pellentesque proin non malesuada. Non gravida id eu mi sed tristique felis lobortis rutrum. Eu sed leo non porttitor lacus. Ut vel et auctor eu lacus, egestas. Velit amet adipiscing porttitor nunc, neque tristique.",
+        "Tristique luctus amet commodo lobortis ut tellus mauris, purus dictumst. Tincidunt diam aenean commodo odio cras augue a donec eget. Posuere interdum neque morbi nec ut enim ipsum lacus, aliquam."
+      ]
+    },
+    "content2": {
+      "title": "What we do in this project.",
+      "headline": "We take great pride in our expertise, dedicating ourselves to expertly crafting immersive micro environments.",
+      "body": [
+        "Ultrices lobortis varius elit dolor turpis venenatis. In etiam lacus tellus eget. Massa vitae pellentesque proin non malesuada. Non gravida id eu mi sed tristique felis lobortis rutrum. Eu sed leo non porttitor lacus. Ut vel et auctor eu lacus, egestas in eu. Velit amet adipiscing porttitor nunc, neque tristique. Ornare amet, gravida tellus nisl.",
+        "Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Donec sed odio dui. Nullam id dolor id nibh ultricies vehicula ut id elit. Nulla vitae elit libero pharetra augue."
+      ]
+    },
+    "video": "https://framerusercontent.com/assets/MLWPbW1dUQawJLhhun3dBwpgJak.mp4"
+  },
+  {
+    "slug": "mindflower",
+    "title": "Neat it",
+    "category": "UX/UI",
+    "images": "neat-it",
+    "headline": "At its core, the project develops a strong visual language that blends clarity and purpose with contemporary design and brand coherence.",
+    "client": "Mindflower",
+    "role": "Creative Direction",
+    "link": "https://framer.link/a3IT8z9",
+    "content": {
+      "title": "I am an expert in creating unique and immersive micro environments that give your space a special touch.",
+      "body": [
+        "Ultrices lobortis varius elit dolor turpis venenatis. In etiam lacus tellus eget. Massa vitae pellentesque proin non malesuada. Non gravida id eu mi sed tristique felis lobortis rutrum. Eu sed leo non porttitor lacus. Ut vel et auctor eu lacus, egestas. Velit amet adipiscing porttitor nunc, neque tristique.",
+        "Tristique luctus amet commodo lobortis ut tellus mauris, purus dictumst. Tincidunt diam aenean commodo odio cras augue a donec eget. Posuere interdum neque morbi nec ut enim ipsum lacus, aliquam."
+      ]
+    },
+    "content2": {
+      "title": "What we do in this project.",
+      "headline": "We take great pride in our expertise, dedicating ourselves to expertly crafting immersive micro environments.",
+      "body": [
+        "Ultrices lobortis varius elit dolor turpis venenatis. In etiam lacus tellus eget. Massa vitae pellentesque proin non malesuada. Non gravida id eu mi sed tristique felis lobortis rutrum. Eu sed leo non porttitor lacus. Ut vel et auctor eu lacus, egestas in eu. Velit amet adipiscing porttitor nunc, neque tristique. Ornare amet, gravida tellus nisl.",
+        "Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Donec sed odio dui. Nullam id dolor id nibh ultricies vehicula ut id elit. Nulla vitae elit libero pharetra augue."
+      ]
+    },
+    "video": "https://framerusercontent.com/assets/MLWPbW1dUQawJLhhun3dBwpgJak.mp4"
+  },
+  {
+    "slug": "esportunity",
+    "title": "Esportunity",
+    "category": "Redes sociales"
+  },
+  {
+    "slug": "q-store",
+    "title": "Q store",
+    "category": "Marca gráfica"
+  },
+  {
+    "slug": "ingenima",
+    "title": "Ingenima",
+    "category": "Branding"
+  },
+  {
+    "slug": "journal-literario",
+    "title": "Journal literario",
+    "category": "Packaging"
+  },
+  {
+    "slug": "athenai-geriatrico",
+    "title": "Athenai Residencia",
+    "category": "Redes sociales"
+  },
+  {
+    "slug": "adriana-estilista",
+    "title": "Adriana Estilista",
+    "category": "Branding"
+  },
+  {
+    "slug": "music-beats",
+    "title": "MUSIC & BEATS",
+    "category": "Branding",
+    "headline": "Identidad para un festival de música electrónica. En este proyecto académico diseñé el sistema gráfico promocional de Music & Beats, un evento ficticio con DJ's en La Rural, y lo apliqué a piezas impresas, redes sociales, web, transmisión en vivo, video, merchandising y vía pública.",
+    "client": "Proyecto académico",
+    "role": "Identidad visual, diseño editorial, redes, web y motion graphics",
+    "link": "https://www.instagram.com/music.beats.festival",
+    "content": {
+      "title": "Creación de la Identidad",
+      "body": [
+        "Desarrollé el proyecto en 2024 para Diseño Gráfico III, Cátedra Belluccia. El concepto buscó recrear una experiencia inmersiva que conectara ritmo y creatividad, pensada para un público joven que frecuenta este ambiente. A partir de esa idea diseñé el logotipo y definí un lenguaje de colores intensos y formas dinámicas para todas las piezas.",
+        "La paleta combinó azul, magenta y naranja, en planos y degradés, con negro y blanco. Para la tipografía elegí Orbitron y Helvetica Neue. Sumé estrellas, círculos en grilla, óvalos y damero, que armaron los marcos y fondos del sistema. Con esos recursos diseñé afiches, un programa desplegable con el cronograma y posteos y carruseles para Instagram."
+      ]
+    },
+    "content2": {
+      "title": "Pantallas, Merch y Vía Pública",
+      "headline": "De la pantalla al predio.",
+      "body": [
+        "Llevé la identidad a una web responsive y a las pantallas de la transmisión en Twitch. También animé el ID del logo y realicé una placa de espera y un teaser. Para el festival diseñé piezas de vía pública, pantallas de escenario, un photo opportunity y merchandising: remera, piluso, vaso, botella, anteojos, pulseras y abanico."
+      ]
+    }
+  },
+  {
+    "slug": "resto",
+    "title": "Resto",
+    "category": "UX/UI"
+  },
+  {
+    "slug": "lethal-woman",
+    "title": "Lethal woman",
+    "category": "Tienda nube"
+  },
+  {
+    "slug": "keiko-moda",
+    "title": "Keiko moda",
+    "category": "Tienda nube"
+  },
+  {
+    "slug": "mercamio",
+    "title": "MERCAMIO",
+    "category": "Marca gráfica"
+  },
+  {
+    "slug": "pau-hana",
+    "title": "Pau hana",
+    "category": "Packaging"
+  },
+  {
+    "slug": "branding-tv-córdoba",
+    "title": "branding tv Córdoba",
+    "category": "Branding"
+  }
+]
