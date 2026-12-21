@@ -521,6 +521,8 @@ strong { font-weight: 600; }
 .detail__head { max-width: 900px; display: grid; gap: 20px; }
 .shot { width: 100%; height: 257px; object-fit: cover; border: var(--border); border-radius: var(--radius); }
 .shot--video { border: 0; }
+/* La portada se ve entera, sin recortes. */
+.shot--cover { object-fit: contain; border: 0; }
 .shot--last { height: 180px; }
 .detail__row { width: 100%; max-width: 1050px; display: grid; gap: 30px; }
 .detail__side { display: grid; gap: 40px; justify-items: start; align-content: start; }
@@ -529,6 +531,7 @@ strong { font-weight: 600; }
 .detail__text { display: grid; gap: 20px; align-content: start; }
 .detail .rich h2 { margin-bottom: 20px; }
 .detail .rich p + p { margin-top: 20px; }
+.detail .rich img { display: block; width: 100%; height: auto; margin-top: 32px; border: var(--border); border-radius: var(--radius); }
 .related { padding: 0 var(--gutter) 100px; max-width: calc(var(--page) + 2 * var(--gutter)); margin: 0 auto; display: grid; gap: 40px; }
 .related__head { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
 .related__grid { display: grid; gap: 30px; }

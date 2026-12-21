@@ -1,6 +1,12 @@
 import type { ImageMetadata } from 'astro';
 import data from './projects.json';
 
+/** Imagen dentro de un bloque de texto: nombre del archivo en la carpeta del proyecto y su descripción. */
+export interface ContentImage {
+  file: string;
+  alt: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -11,8 +17,8 @@ export interface Project {
   client?: string;
   role?: string;
   link?: string;
-  content?: { title: string; body: string[] };
-  content2?: { title: string; headline: string; body: string[] };
+  content?: { title: string; body: string[]; images?: ContentImage[] };
+  content2?: { title: string; headline: string; body: string[]; images?: ContentImage[] };
   video?: string;
 }
 
@@ -30,6 +36,14 @@ export function projectImage(project: Project, key: ImageKey): ImageMetadata | u
   if (key === 'thumb') return projectImage(project, 'image');
   if (key === 'image5') return file('default-image5');
   return undefined;
+}
+
+/** Imágenes que van debajo del texto, dentro de la misma columna. */
+export function contentImages(project: Project, images: ContentImage[] = []) {
+  return images.flatMap(({ file: name, alt }) => {
+    const src = file(`${project.images}/${name}`);
+    return src ? [{ src, alt }] : [];
+  });
 }
 
 /** Convierte *cursiva* y **negrita** de los textos en HTML. */
