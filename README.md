@@ -27,7 +27,21 @@ Sin configurar, el botón abre el programa de correo de quien visita con el mens
 
 ## Publicarlo
 
-Cualquier hosting estático sirve: el comando es `npm run build` y la carpeta es `dist`. Estas variables son opcionales:
+La web está preparada para Firebase Hosting, en el proyecto `portfolio-dg-ae1cd`. La primera vez, iniciá sesión con la cuenta de Google dueña del proyecto:
+
+```sh
+npx firebase-tools@latest login
+```
+
+Después, cada vez que quieras publicar los cambios:
+
+```sh
+npm run deploy
+```
+
+La configuración está en `firebase.json` y `.firebaserc`.
+
+También sirve cualquier otro hosting estático: el comando es `npm run build` y la carpeta es `dist`. Estas variables son opcionales:
 
 - `SITE_URL`: la dirección final del sitio.
 - `BASE_PATH`: solo si el sitio vive en una subcarpeta, por ejemplo `/portfoliowebdg` en GitHub Pages.
