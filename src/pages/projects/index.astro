@@ -11,7 +11,7 @@ const filters = [
   { label: 'UX/UI', category: 'UX/UI' },
   { label: 'Web', category: 'Desarrollo web' },
   { label: 'Redes', category: 'Redes sociales' },
-];
+].filter(({ category }) => !category || projects.some((p) => p.category === category));
 ---
 <Layout title="Proyectos">
   <section class="page-hero page-hero--pink">
@@ -30,7 +30,7 @@ const filters = [
       <div class="gallery__grid">
         {projects.map((p, i) => <ProjectTile project={p} data-category={p.category} hidden={i >= 6} />)}
       </div>
-      <Button label="Ver más proyectos" type="button" data-more />
+      <Button label="Ver más proyectos" type="button" data-more hidden={projects.length <= 6} />
     </div>
   </section>
 </Layout>
