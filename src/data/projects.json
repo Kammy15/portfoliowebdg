@@ -45,7 +45,7 @@
       "title": "Diseño interactivo, desarrollo y resultados",
       "headline": "Una experiencia visual dinámica, interactiva y con personalidad.",
       "body": [
-        "A nivel de interfaz, busqué alejarme de la rigidez corporativa para proponer una estética fresca, moderna y cercana. Trabajé con una paleta vibrante de verdes, rosados y tome el naranja para los ctas, combinada con recursos gráficos estilo *collage con doodles*, recortes de papel y *stickers* que le otorgan un carácter único a la marca. Cada componente fue diseñado con un fuerte enfoque en la jerarquía visual para que la información de los talleres y la tienda sea fácil de digerir.",
+        "A nivel de interfaz, busqué alejarme de la rigidez corporativa para proponer una estética fresca, moderna y cercana. Trabajé con una paleta vibrante de verdes, rosados y tomé el naranja para los ctas, combinada con recursos gráficos estilo *collage con doodles*, recortes de papel y *stickers* que le otorgan un carácter único a la marca. Cada componente fue diseñado con un fuerte enfoque en la jerarquía visual para que la información de los talleres y la tienda sea fácil de digerir.",
         "Para hacer que la navegación sea mucho más inmersiva y entretenida, integré GIFs, microinteracciones y efectos *hover* a lo largo de todo el sitio. Estas animaciones aportan dinamismo y guían al usuario de manera intuitiva, enriqueciendo la experiencia sin comprometer el rendimiento. El desarrollo final garantizó que todos estos detalles interactivos fluyan perfectamente en un sitio 100% *responsive* y accesible."
       ]
     },
@@ -56,7 +56,7 @@
     "title": "Green Eat",
     "category": "UX/UI",
     "images": "green-eat",
-    "headline": "Rediseñando la experiencia de fidelización. Me centre en identificar los puntos de fricción de la app actual y proponer una nueva interfaz que solucione la retención de usuarios, optimizando el acceso a promociones y simplificando el uso del código QR.",
+    "headline": "Rediseñando la experiencia de fidelización. Me centré en identificar los puntos de fricción de la app actual y proponer una nueva interfaz que solucione la retención de usuarios, optimizando el acceso a promociones y simplificando el uso del código QR.",
     "client": "Proyecto Académico",
     "role": "Investigación UX y diseño UI",
     "link": "https://www.figma.com/proto/umSgHdbndqkzZ7OMKabMA5/tp3-dise%C3%B1o-3?page-id=371%3A954&node-id=732-4574&p=f&viewport=204%2C78%2C0.06&t=pgBbUkbfbsPGIt52-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=732%3A4574&show-proto-sidebar=1",
@@ -77,32 +77,6 @@
       ]
     },
     "video": "/videos/green-eat.mp4"
-  },
-  {
-    "slug": "heat-lightning",
-    "title": "Chocolaire",
-    "category": "Packaging",
-    "images": "chocolaire",
-    "headline": "Creación de identidad visual y diseño de packaging para una marca de bombones artesanales. Desarrollo conceptual del logotipo, paletas cromáticas diferenciadas por sabor y su aplicación final en etiquetas y cajas. Modelado en Blender",
-    "client": "Heat Lightning",
-    "role": "Graphic designer",
-    "link": "https://framer.link/a3IT8z9",
-    "content": {
-      "title": "I am an expert in creating unique and immersive micro environments that give your space a special touch.",
-      "body": [
-        "Ultrices lobortis varius elit dolor turpis venenatis. In etiam lacus tellus eget. Massa vitae pellentesque proin non malesuada. Non gravida id eu mi sed tristique felis lobortis rutrum. Eu sed leo non porttitor lacus. Ut vel et auctor eu lacus, egestas. Velit amet adipiscing porttitor nunc, neque tristique.",
-        "Tristique luctus amet commodo lobortis ut tellus mauris, purus dictumst. Tincidunt diam aenean commodo odio cras augue a donec eget. Posuere interdum neque morbi nec ut enim ipsum lacus, aliquam."
-      ]
-    },
-    "content2": {
-      "title": "What we do in this project.",
-      "headline": "We take great pride in our expertise, dedicating ourselves to expertly crafting immersive micro environments.",
-      "body": [
-        "Ultrices lobortis varius elit dolor turpis venenatis. In etiam lacus tellus eget. Massa vitae pellentesque proin non malesuada. Non gravida id eu mi sed tristique felis lobortis rutrum. Eu sed leo non porttitor lacus. Ut vel et auctor eu lacus, egestas in eu. Velit amet adipiscing porttitor nunc, neque tristique. Ornare amet, gravida tellus nisl.",
-        "Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Donec sed odio dui. Nullam id dolor id nibh ultricies vehicula ut id elit. Nulla vitae elit libero pharetra augue."
-      ]
-    },
-    "video": "/videos/default.mp4"
   },
   {
     "slug": "music-beats",
