@@ -93,7 +93,7 @@ if (photos.length && !reduced) {
   }, 2000);
 }
 
-/* Cursor "View More" sobre los proyectos */
+/* Cursor "Ver proyecto" sobre los proyectos */
 const pill = $('[data-cursor-pill]');
 if (pill && matchMedia('(hover: hover) and (pointer: fine)').matches) {
   let x = 0, y = 0, tx = 0, ty = 0, frame = 0;
