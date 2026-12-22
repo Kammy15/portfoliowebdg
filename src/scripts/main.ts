@@ -163,15 +163,16 @@ for (const item of $$('[data-faq]')) {
   });
 }
 
-/* Formulario: POST al servicio configurado o, si no hay, un mail ya escrito */
+/* Formulario: se envía por Formspree o, si no está configurado, abre un mail ya escrito */
 const form = $<HTMLFormElement>('[data-contact-form]');
 form?.addEventListener('submit', async (event) => {
   event.preventDefault();
   const data = new FormData(form);
   const { endpoint, email } = form.dataset;
+  const title = `Contacto de ${data.get('nombre')}`;
   if (!endpoint) {
-    const subject = encodeURIComponent(`Contacto de ${data.get('Name')}`);
-    const body = encodeURIComponent(`${data.get('Message')}\n\n${data.get('Name')}\n${data.get('Email')}`);
+    const subject = encodeURIComponent(title);
+    const body = encodeURIComponent(`${data.get('mensaje')}\n\n${data.get('nombre')}\n${data.get('email')}`);
     location.href = `mailto:${email}?subject=${subject}&body=${body}`;
     return;
   }
@@ -182,6 +183,7 @@ form?.addEventListener('submit', async (event) => {
     status.textContent = text;
   };
   button.disabled = true;
+  data.set('_subject', title);
   setState('sending', '');
   try {
     const response = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });

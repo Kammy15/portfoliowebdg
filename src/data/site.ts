@@ -8,6 +8,8 @@ export const site = {
   phoneHref: 'tel:+541126370502',
   location: 'Liniers, CABA',
   behance: 'https://www.behance.net/herreracamiladg',
+  /** ID del formulario en Formspree: lo que sigue a formspree.io/f/. Vacío, el botón abre un mail ya escrito. */
+  formspreeId: '',
   linkedin: 'https://www.linkedin.com/in/camilaherrera-dg/',
 };
 

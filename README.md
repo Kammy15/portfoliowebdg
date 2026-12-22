@@ -25,7 +25,7 @@ npm run preview  # muestra lo que se generó en dist/
 
 ## Formulario de contacto
 
-Sin configurar, el botón abre el programa de correo de quien visita con el mensaje ya escrito. Para recibir los mensajes directamente, creá un formulario en un servicio como Formspree, copiá `.env.example` como `.env` y completá `PUBLIC_FORM_ENDPOINT` con la dirección que te den.
+Los mensajes llegan por [Formspree](https://formspree.io). El ID del formulario, que es lo que sigue a `formspree.io/f/`, va en `formspreeId`, en `src/data/site.ts`. Si queda vacío, el botón abre el programa de correo de quien visita con el mensaje ya escrito.
 
 ## Publicarlo
 

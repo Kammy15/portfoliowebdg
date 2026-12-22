@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 
-const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+const endpoint = site.formspreeId && `https://formspree.io/f/${site.formspreeId}`;
 const details = [
   { icon: 'pin', title: 'Ubicación', text: site.location },
   { icon: 'phone', title: 'Teléfono', text: site.phone, href: site.phoneHref },
@@ -48,9 +48,10 @@ const faq = [
         </ul>
       </div>
       <form class="form" data-contact-form data-email={site.email} data-endpoint={endpoint}>
-        <label><span>Nombre</span><input type="text" name="Name" placeholder="¿Cómo te llamás?*" autocomplete="name" required /></label>
-        <label><span>E-mail</span><input type="email" name="Email" placeholder="Tu e-mail*" autocomplete="email" required /></label>
-        <label><span>Mensaje</span><textarea name="Message" placeholder="Contame tu idea*"></textarea></label>
+        <label><span>Nombre</span><input type="text" name="nombre" placeholder="¿Cómo te llamás?*" autocomplete="name" required /></label>
+        <label><span>E-mail</span><input type="email" name="email" placeholder="Tu e-mail*" autocomplete="email" required /></label>
+        <label><span>Mensaje</span><textarea name="mensaje" placeholder="Contame tu idea*" required></textarea></label>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
         <button class="button form__submit" type="submit">
           <span class="roll" data-text="Enviar mensaje"><span>Enviar mensaje</span></span>
           <span class="form__status" role="status" data-form-status></span>
