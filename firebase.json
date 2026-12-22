@@ -4,7 +4,7 @@
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "cleanUrls": true,
     "trailingSlash": false,
-    "redirects": [{ "source": "/projects/phantom-limb", "destination": "/projects/green-eat", "type": 301 }],
+    "redirects": [{ "source": "/projects/phantom-limb", "destination": "/projects/green-eat", "type": 301 }, { "source": "/projects/heat-lightning", "destination": "/projects/chocolaire", "type": 301 }],
     "headers": [
       {
         "source": "**",

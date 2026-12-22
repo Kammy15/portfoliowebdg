@@ -25,12 +25,12 @@ const views = [
 ];
 ---
 <div class="folleto" data-folleto data-front={await texture(front)} data-back={await texture(back)} data-columns={columns.join(',')}>
-  <div class="folleto__stage" data-folleto-stage role="img" aria-label={alt}>
+  <div class="folleto__stage" data-stage role="img" aria-label={alt}>
     <img class="folleto__still" src={image.src} width={image.attributes.width} height={image.attributes.height} alt="" loading="lazy" />
   </div>
   <div class="folleto__controls" role="group" aria-label="Vistas del programa">
     {views.map(([id, label], i) => (
-      <button class="filter" type="button" data-folleto-view={id} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>
+      <button class="filter" type="button" data-view={id} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>
     ))}
   </div>
   <p class="folleto__hint label-s" aria-hidden="true">Arrastrá para girarlo</p>

@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import Button from '../../components/Button.astro';
+import Caja3D from '../../components/Caja3D.astro';
 import Folleto3D from '../../components/Folleto3D.astro';
 import ProjectTile from '../../components/ProjectTile.astro';
 import { contentImages, projects, projectImage, rich, type ImageKey, type Project } from '../../data/projects';
@@ -33,7 +34,7 @@ const gallery = (['image3', 'image4', 'image5'] as const).map((key) => ({ key, s
       <div class="detail__row">
         <aside class="detail__side">
           <div class="detail__facts">
-            <div><p class="label-s">Cliente:</p><p class="h4">{project.client}</p></div>
+            {project.client && <div><p class="label-s">Cliente:</p><p class="h4">{project.client}</p></div>}
             <div><p class="label-s">Mi rol:</p><p class="h4">{project.role}</p></div>
           </div>
           {project.link && <Button href={project.link} label="Explorar proyecto" external />}
@@ -46,6 +47,7 @@ const gallery = (['image3', 'image4', 'image5'] as const).map((key) => ({ key, s
       </div>
     )}
     {project.leaflet && <Folleto3D {project} />}
+    {project.box && <Caja3D {project} />}
     {image('image2') && <Image class="shot" src={image('image2')!} alt={`${project.title}, detalle del proyecto`} {widths} {sizes} />}
     {content2 && (
       <div class="detail__row">

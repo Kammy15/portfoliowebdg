@@ -1,45 +1,24 @@
-import {
-  AmbientLight,
-  BufferAttribute,
-  BufferGeometry,
-  Color,
-  DirectionalLight,
-  FrontSide,
-  Group,
-  Mesh,
-  MeshStandardMaterial,
-  PerspectiveCamera,
-  PlaneGeometry,
-  Scene,
-  ShadowMaterial,
-  SRGBColorSpace,
-  TextureLoader,
-  VSMShadowMap,
-  WebGLRenderer,
-} from 'three';
+import { BufferAttribute, BufferGeometry, FrontSide, Group, Mesh, MeshStandardMaterial } from 'three';
+import { clamp, createStage, smooth, type Model, type Pose } from './escena3d';
 
 /** Posiciones de la pieza. `open` va de 0 (cerrada) a 1 (desplegada). */
-const VIEWS = {
+const VIEWS: Record<string, Pose> = {
   cerrado: { open: 0, zigzag: 0, x: 0.1, y: -0.5, z: 0 },
   abierto: { open: 1, zigzag: 0.34, x: 0.1, y: -0.3, z: 0 },
   afiche: { open: 1, zigzag: 0.1, x: 0.06, y: Math.PI - 0.32, z: Math.PI / 2 },
-} as const;
-type View = keyof typeof VIEWS;
+};
 
 const WIDTH = 2;
 const SEGMENTS = 12;
 const EPS = 0.012;
-const FOV = 26;
-const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const smooth = (v: number) => v * v * (3 - 2 * v);
 
 /** Plancha impresa en las dos caras que se pliega en acordeón y después al medio. */
-class Sheet {
+class Sheet implements Model {
   readonly group = new Group();
   private readonly points: { panel: number; row: number; s: number; t: number }[] = [];
   private readonly sides: { geometry: BufferGeometry; position: BufferAttribute }[] = [];
   private readonly widths: number[];
-  size = { w: 0, h: 0, d: 0 };
+  size = { w: 0, h: 0 };
 
   constructor(
     front: MeshStandardMaterial,
@@ -96,10 +75,9 @@ class Sheet {
     }
   }
 
-  fold(open: number, zigzag: number) {
+  pose({ open, zigzag }: Pose) {
     const unfoldRows = smooth(clamp(open / 0.42));
     const unfoldColumns = smooth(clamp((open - 0.34) / 0.66));
-    const count = this.widths.length;
     // Ángulo de cada panel: cerrado, los pares quedan doblados por detrás.
     const angles = this.widths.map((_, i) => {
       const closed = i % 2 ? -Math.PI + EPS : -EPS;
@@ -143,7 +121,7 @@ class Sheet {
       position.needsUpdate = true;
       geometry.computeVertexNormals();
     }
-    this.size = { w: maxX - minX, h: half + half * unfoldRows, d: count ? maxZ - minZ : 0 };
+    this.size = { w: maxX - minX, h: half + half * unfoldRows };
   }
 }
 
@@ -154,156 +132,13 @@ function flip(index: number[]) {
 }
 
 export async function mountFolleto(root: HTMLElement, reduced: boolean) {
-  const stage = root.querySelector<HTMLElement>('[data-folleto-stage]')!;
-  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-folleto-view]')];
-  const renderer = new WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = VSMShadowMap;
-
-  const small = stage.clientWidth < 600 || renderer.capabilities.maxTextureSize < 4096;
-  const loader = new TextureLoader();
-  const textures = await Promise.all(
-    [root.dataset.front!, root.dataset.back!].map((srcs) => {
-      const [large, medium] = srcs.split(' ');
-      return loader.loadAsync(small ? medium : large);
-    }),
+  const stage = createStage(root, reduced);
+  const textures = await Promise.all([root.dataset.front!, root.dataset.back!].map(stage.texture));
+  const [front, back] = textures.map(
+    (map) => new MeshStandardMaterial({ map, vertexColors: true, roughness: 0.75, metalness: 0, side: FrontSide }),
   );
-  const [front, back] = textures.map((map) => {
-    map.colorSpace = SRGBColorSpace;
-    map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-    return new MeshStandardMaterial({ map, vertexColors: true, roughness: 0.75, metalness: 0, side: FrontSide });
-  });
-
   const image = textures[0].image as HTMLImageElement;
-  const sheetHeight = (WIDTH * image.height) / image.width;
   const columns = root.dataset.columns!.split(',').map(Number);
-  const sheet = new Sheet(front, back, columns, sheetHeight);
-  const spin = new Group();
-  spin.rotation.order = 'XYZ';
-  spin.add(sheet.group);
-
-  const scene = new Scene();
-  scene.add(spin);
-  scene.add(new AmbientLight(0xffffff, 1.9));
-  const key = new DirectionalLight(0xffffff, 1.7);
-  key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
-  key.shadow.radius = 14;
-  key.shadow.blurSamples = 20;
-  key.shadow.bias = -0.0006;
-  key.shadow.normalBias = 0.012;
-  Object.assign(key.shadow.camera, { left: -2, right: 2, top: 2, bottom: -2, near: 0.1, far: 9 });
-  scene.add(key, key.target);
-  const floor = new Mesh(new PlaneGeometry(14, 14), new ShadowMaterial({ color: new Color('#6e1b47'), opacity: 0.3 }));
-  floor.rotation.x = -Math.PI / 2;
-  floor.receiveShadow = true;
-  scene.add(floor);
-  const camera = new PerspectiveCamera(FOV, 1, 0.1, 40);
-
-  const state = { ...VIEWS[reduced ? 'abierto' : 'cerrado'] } as Record<keyof (typeof VIEWS)[View], number>;
-  const drag = { x: 0, y: 0, tx: 0, ty: 0 };
-  let tween: { from: typeof state; to: typeof state; start: number; duration: number } | undefined;
-  let frame = 0;
-
-  function draw() {
-    sheet.fold(state.open, state.zigzag);
-    sheet.group.rotation.z = state.z;
-    spin.rotation.set(state.x + drag.x, state.y + drag.y, 0);
-    const { w, h } = sheet.size;
-    const turned = Math.abs(Math.sin(state.z));
-    const vw = w + (h - w) * turned;
-    const vh = h + (w - h) * turned;
-    const bottom = -vh / 2 - 0.1;
-    floor.position.y = bottom;
-    key.position.set(-1.3, bottom + 4.2, 2.6);
-    key.target.position.set(0, bottom + vh * 0.3, 0);
-    // Encuadre: que entre completa a lo alto y a lo ancho, también cuando un borde se acerca al girarla.
-    const tan = Math.tan((FOV * Math.PI) / 360);
-    const distance = Math.max((vh * 1.2) / 2 / tan, (vw * 1.1) / 2 / tan / camera.aspect) + (Math.abs(Math.sin(spin.rotation.y)) * vw) / 2;
-    camera.position.set(0, distance * 0.13, distance);
-    camera.lookAt(0, -0.05 * vh, 0);
-    renderer.render(scene, camera);
-  }
-  function tick(now: number) {
-    frame = 0;
-    let busy = false;
-    if (tween) {
-      const p = clamp((now - tween.start) / tween.duration);
-      const e = p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2;
-      for (const k of Object.keys(state) as (keyof typeof state)[]) state[k] = tween.from[k] + (tween.to[k] - tween.from[k]) * e;
-      if (p < 1) busy = true;
-      else tween = undefined;
-    }
-    for (const [k, t] of [['x', 'tx'], ['y', 'ty']] as const) {
-      const d = drag[t] - drag[k];
-      drag[k] = Math.abs(d) < 0.0005 || reduced ? drag[t] : drag[k] + d * 0.14;
-      if (drag[k] !== drag[t]) busy = true;
-    }
-    draw();
-    if (busy) request();
-  }
-  function request() {
-    frame ||= requestAnimationFrame(tick);
-  }
-  function show(view: View) {
-    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.folletoView === view));
-    // Vuelve por el camino más corto si se la giró a mano.
-    const turn = Math.PI * 2;
-    drag.y -= Math.round(drag.y / turn) * turn;
-    drag.tx = drag.ty = 0;
-    const to = { ...VIEWS[view] } as typeof state;
-    if (reduced) {
-      Object.assign(state, to);
-      tween = undefined;
-    } else {
-      const far = Math.abs(to.open - state.open) > 0.5;
-      tween = { from: { ...state }, to, start: performance.now(), duration: far ? 2400 : 1500 };
-    }
-    request();
-  }
-
-  for (const b of buttons) b.addEventListener('click', () => show(b.dataset.folletoView as View));
-
-  const canvas = renderer.domElement;
-  let last: { x: number; y: number } | undefined;
-  canvas.addEventListener('pointerdown', (e) => {
-    last = { x: e.clientX, y: e.clientY };
-    canvas.setPointerCapture(e.pointerId);
-  });
-  canvas.addEventListener('pointermove', (e) => {
-    if (!last) return;
-    drag.ty += (e.clientX - last.x) * 0.008;
-    drag.tx = clamp(drag.tx + (e.clientY - last.y) * 0.004, -0.5, 0.5);
-    last = { x: e.clientX, y: e.clientY };
-    request();
-  });
-  for (const type of ['pointerup', 'pointercancel'] as const) canvas.addEventListener(type, () => (last = undefined));
-
-  new ResizeObserver(() => {
-    const { clientWidth: w, clientHeight: h } = stage;
-    if (!w || !h) return;
-    renderer.setSize(w, h);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    draw();
-  }).observe(stage);
-
-  stage.append(canvas);
-  root.classList.add('is-ready');
-  if (reduced) show('abierto');
-  else {
-    // Se despliega sola la primera vez que se ve.
-    const seen = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        seen.disconnect();
-        setTimeout(() => {
-          if (buttons.find((b) => b.getAttribute('aria-pressed') === 'true')?.dataset.folletoView === 'cerrado') show('abierto');
-        }, 600);
-      },
-      { threshold: 0.55 },
-    );
-    seen.observe(stage);
-  }
+  const sheet = new Sheet(front, back, columns, (WIDTH * image.height) / image.width);
+  stage.mount(sheet, VIEWS, { first: 'cerrado', then: 'abierto' });
 }

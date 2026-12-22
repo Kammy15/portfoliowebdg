@@ -79,6 +79,47 @@
     "video": "/videos/green-eat.mp4"
   },
   {
+    "slug": "chocolaire",
+    "title": "Chocolaire",
+    "category": "Packaging",
+    "images": "chocolaire",
+    "headline": "Creación de identidad visual y diseño de packaging para una marca de bombones artesanales. Desarrollo conceptual del logotipo, paletas cromáticas diferenciadas por sabor y su aplicación final en etiquetas y cajas. Modelado en Blender.",
+    "role": "Identidad visual, packaging y modelado 3D",
+    "content": {
+      "title": "Una marca, tres sabores",
+      "body": [
+        "Creé la identidad visual de Chocolaire, una marca de bombones artesanales, desde el desarrollo conceptual del logotipo hasta su aplicación final en etiquetas y cajas.",
+        "Para diferenciar cada sabor definí una paleta propia: celestes y verdes para Frutas Exóticas, azules para Licor y naranjas para Mousse. El logotipo y la etiqueta se mantienen iguales en las tres cajas, así la línea se reconoce como una sola familia."
+      ]
+    },
+    "box": {
+      "still": "caja-mockup",
+      "flavors": [
+        {
+          "file": "caja-frutas",
+          "label": "Frutas exóticas"
+        },
+        {
+          "file": "caja-licor",
+          "label": "Licor"
+        },
+        {
+          "file": "caja-mousse",
+          "label": "Mousse"
+        }
+      ],
+      "alt": "Caja de Chocolaire en 3D, que se pliega desde el troquel plano hasta quedar armada"
+    },
+    "content2": {
+      "title": "Del troquel a la caja",
+      "headline": "Del plano al volumen.",
+      "body": [
+        "Diseñé el troquel completo de cada caja: tapa, frente, base, dorso y laterales. Las ilustraciones acompañan a cada sabor y continúan de una cara a la otra.",
+        "Por último, modelé las cajas en Blender para mostrar la línea completa y ver cómo funciona el diseño en volumen."
+      ]
+    }
+  },
+  {
     "slug": "music-beats",
     "title": "MUSIC & BEATS",
     "category": "Branding",

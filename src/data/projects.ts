@@ -18,6 +18,15 @@ export interface Leaflet {
   alt: string;
 }
 
+/** Caja que se muestra en 3D y se pliega desde su troquel. */
+export interface Box {
+  /** Imagen fija que se ve mientras carga o si el navegador no soporta 3D. */
+  still: string;
+  /** Un archivo por sabor, con las caras ubicadas como indica `src/scripts/caja3d.ts`. */
+  flavors: { file: string; label: string }[];
+  alt: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -32,6 +41,7 @@ export interface Project {
   content2?: { title: string; headline: string; body: string[]; images?: ContentImage[] };
   video?: string;
   leaflet?: Leaflet;
+  box?: Box;
 }
 
 export type ImageKey = 'image' | 'thumb' | 'image2' | 'image3' | 'image4' | 'image5';

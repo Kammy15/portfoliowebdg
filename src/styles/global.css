@@ -539,13 +539,18 @@ strong { font-weight: 600; }
   .folleto__controls { gap: 8px; }
   .folleto__controls .filter { padding: 7px 10px; font-size: 15px; }
 }
+.folleto--caja { background: radial-gradient(120% 90% at 50% 30%, #fdfbea 0%, #e4e6b0 100%); }
+.folleto--caja .folleto__stage { height: 300px; }
+.folleto__controls--top { padding: 20px 15px 0; }
 .folleto__hint { padding-bottom: 20px; text-align: center; }
 .folleto:not(.is-ready) :is(.folleto__controls, .folleto__hint) { visibility: hidden; opacity: 0; }
 @media (min-width: 810px) {
   .folleto__stage { height: 600px; }
+  .folleto--caja .folleto__stage { height: 480px; }
 }
 @media (min-width: 1300px) {
   .folleto__stage { height: 720px; }
+  .folleto--caja .folleto__stage { height: 580px; }
 }
 .detail__row { width: 100%; max-width: 1050px; display: grid; gap: 30px; }
 .detail__side { display: grid; gap: 40px; justify-items: start; align-content: start; }
