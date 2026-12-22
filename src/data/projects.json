@@ -79,6 +79,32 @@
     "video": "/videos/green-eat.mp4"
   },
   {
+    "slug": "heat-lightning",
+    "title": "Chocolaire",
+    "category": "Packaging",
+    "images": "chocolaire",
+    "headline": "Creación de identidad visual y diseño de packaging para una marca de bombones artesanales. Desarrollo conceptual del logotipo, paletas cromáticas diferenciadas por sabor y su aplicación final en etiquetas y cajas. Modelado en Blender",
+    "client": "Heat Lightning",
+    "role": "Graphic designer",
+    "link": "https://framer.link/a3IT8z9",
+    "content": {
+      "title": "I am an expert in creating unique and immersive micro environments that give your space a special touch.",
+      "body": [
+        "Ultrices lobortis varius elit dolor turpis venenatis. In etiam lacus tellus eget. Massa vitae pellentesque proin non malesuada. Non gravida id eu mi sed tristique felis lobortis rutrum. Eu sed leo non porttitor lacus. Ut vel et auctor eu lacus, egestas. Velit amet adipiscing porttitor nunc, neque tristique.",
+        "Tristique luctus amet commodo lobortis ut tellus mauris, purus dictumst. Tincidunt diam aenean commodo odio cras augue a donec eget. Posuere interdum neque morbi nec ut enim ipsum lacus, aliquam."
+      ]
+    },
+    "content2": {
+      "title": "What we do in this project.",
+      "headline": "We take great pride in our expertise, dedicating ourselves to expertly crafting immersive micro environments.",
+      "body": [
+        "Ultrices lobortis varius elit dolor turpis venenatis. In etiam lacus tellus eget. Massa vitae pellentesque proin non malesuada. Non gravida id eu mi sed tristique felis lobortis rutrum. Eu sed leo non porttitor lacus. Ut vel et auctor eu lacus, egestas in eu. Velit amet adipiscing porttitor nunc, neque tristique. Ornare amet, gravida tellus nisl.",
+        "Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Donec sed odio dui. Nullam id dolor id nibh ultricies vehicula ut id elit. Nulla vitae elit libero pharetra augue."
+      ]
+    },
+    "video": "/videos/default.mp4"
+  },
+  {
     "slug": "music-beats",
     "title": "MUSIC & BEATS",
     "category": "Branding",
