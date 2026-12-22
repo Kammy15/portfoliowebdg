@@ -9,7 +9,7 @@ export const site = {
   location: 'Liniers, CABA',
   behance: 'https://www.behance.net/herreracamiladg',
   /** ID del formulario en Formspree: lo que sigue a formspree.io/f/. Vacío, el botón abre un mail ya escrito. */
-  formspreeId: '',
+  formspreeId: 'xyejnayb',
   linkedin: 'https://www.linkedin.com/in/camilaherrera-dg/',
 };
 
