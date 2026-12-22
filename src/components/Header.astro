@@ -18,9 +18,14 @@ const links = [
           </a>
         ))}
       </nav>
-      <a class="navbar__social" href={site.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn">
-        <Icon name="linkedin" />
-      </a>
+      <div class="navbar__socials">
+        <a class="navbar__social" href={site.behance} target="_blank" rel="noopener" aria-label="Behance">
+          <Icon name="behance" />
+        </a>
+        <a class="navbar__social" href={site.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn">
+          <Icon name="linkedin" />
+        </a>
+      </div>
       <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu" data-burger>
         <span></span><span></span>
       </button>

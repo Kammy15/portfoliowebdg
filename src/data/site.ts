@@ -7,6 +7,7 @@ export const site = {
   phone: '+54 11 2637-0502',
   phoneHref: 'tel:+541126370502',
   location: 'Liniers, CABA',
+  behance: 'https://www.behance.net/', // Falta el usuario del perfil
   linkedin: 'https://www.linkedin.com/in/camilaherrera-dg/',
 };
 
