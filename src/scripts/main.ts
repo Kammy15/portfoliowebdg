@@ -183,7 +183,7 @@ form?.addEventListener('submit', async (event) => {
     status.textContent = text;
   };
   button.disabled = true;
-  data.set('_subject', title);
+  data.set('subject', title);
   setState('sending', '');
   try {
     const response = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
